@@ -29,10 +29,7 @@ test('post order with correct data should receive code 201', async ({ request })
 })
 
 test('get order with correct id should receive code 200', async ({ request }) => {
-  const loginResponse = await request.post(AUTH_URL, {
-    data: LoginDTO.generateCorrectPair(),
-  })
-  const token: Login = await loginResponse.text()
+  const token = await getJwt(request)
 
   const response = await request.post(ORDERS_URL, {
     headers: {
