@@ -2,11 +2,11 @@ import { expect, test } from '@playwright/test'
 
 import { StatusCodes } from 'http-status-codes'
 import { OrderDTO, OrderSchema } from '../src/dto/OrderDTO'
-import { Login, LoginDTO } from '../src/dto/LoginDTO'
+//import { Login, LoginDTO } from '../src/dto/LoginDTO'
 import { getJwt } from '../src/helpers/api-helper'
 
 const ORDERS_URL = 'https://backend.tallinn-learning.ee/orders'
-const AUTH_URL = 'https://backend.tallinn-learning.ee/login/student'
+//const AUTH_URL = 'https://backend.tallinn-learning.ee/login/student'
 
 test('post order with correct data should receive code 201', async ({ request }) => {
   const token = await getJwt(request)
